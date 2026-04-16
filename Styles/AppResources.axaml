@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Colors -->
+    <Color x:Key="PrimaryColor">#3b82f6</Color>
+    <Color x:Key="PrimaryHoverColor">#2563eb</Color>
+    <Color x:Key="BackgroundColor">#f8fafc</Color>
+    <Color x:Key="SurfaceColor">#ffffff</Color>
+    <Color x:Key="SecondaryColor">#64748b</Color>
+    <Color x:Key="OnSurfaceColor">#0f172a</Color>
+    <Color x:Key="OnSurfaceVariantColor">#64748b</Color>
+    <Color x:Key="OutlineColor">#e2e8f0</Color>
+    <Color x:Key="SuccessColor">#10b981</Color>
+    <Color x:Key="WarningColor">#f59e0b</Color>
+    <Color x:Key="ErrorColor">#ef4444</Color>
+    <Color x:Key="InfoColor">#0ea5e9</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{StaticResource PrimaryHoverColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
+    <SolidColorBrush x:Key="OnSurfaceBrush" Color="{StaticResource OnSurfaceColor}"/>
+    <SolidColorBrush x:Key="OnSurfaceVariantBrush" Color="{StaticResource OnSurfaceVariantColor}"/>
+    <SolidColorBrush x:Key="OutlineBrush" Color="{StaticResource OutlineColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource ErrorColor}"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}"/>
+
+    <!-- Shadow/Glow Brushes -->
+    <SolidColorBrush x:Key="PrimaryShadowBrush" Color="#3b82f6" Opacity="0.2"/>
+</ResourceDictionary>

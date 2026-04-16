@@ -1,0 +1,317 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:skytech_front.ViewModels"
+             xmlns:models="clr-namespace:skytech_front.Models"
+             xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800"
+             x:Class="skytech_front.Views.AnalyticsView"
+             x:DataType="vm:AnalyticsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.StatCard">
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="22,18"/>
+            <Setter Property="BoxShadow" Value="0 4 20 #08000000"/>
+        </Style>
+        <Style Selector="Border.DetailRow">
+            <Setter Property="Padding" Value="0,10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OutlineBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid ColumnDefinitions="*,320" Margin="30">
+
+        <!-- ===== SOL: Liste + Filtreler ===== -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*" Margin="0,0,20,0">
+
+            <!-- Başlık -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20" Spacing="4">
+                <TextBlock Text="RAPORLAR" FontSize="12" FontWeight="Bold"
+                           Foreground="{StaticResource SecondaryBrush}" LetterSpacing="2"/>
+                <TextBlock Text="Sistem Sağlık Raporu" FontSize="28" FontWeight="Black"/>
+            </StackPanel>
+
+            <!-- Özet Kartlar -->
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" Margin="0,0,0,16">
+                <!-- Toplam -->
+                <Border Grid.Column="0" Classes="StatCard" Background="{StaticResource SurfaceBrush}" Margin="0,0,12,0">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="36" Height="36" CornerRadius="10" Background="#f0f9ff">
+                                <material:MaterialIcon Kind="Bell" Foreground="#0ea5e9" Width="18" Height="18"/>
+                            </Border>
+                            <TextBlock Text="Toplam" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding TotalAlarms}" FontSize="32" FontWeight="Black"/>
+                        <TextBlock Text="Son 30 gün" FontSize="11"
+                                   Foreground="{StaticResource SecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Güvenli -->
+                <Border Grid.Column="1" Classes="StatCard" Background="{StaticResource SurfaceBrush}" Margin="0,0,12,0">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="36" Height="36" CornerRadius="10" Background="#f0fdf4">
+                                <material:MaterialIcon Kind="CheckCircle" Foreground="#16a34a" Width="18" Height="18"/>
+                            </Border>
+                            <TextBlock Text="Güvenli" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding SafeCount}" FontSize="32" FontWeight="Black"
+                                   Foreground="#16a34a"/>
+                        <TextBlock Text="status = 0" FontSize="11"
+                                   Foreground="{StaticResource SecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Kritik -->
+                <Border Grid.Column="2" Classes="StatCard" Background="{StaticResource SurfaceBrush}" Margin="0,0,12,0">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="36" Height="36" CornerRadius="10" Background="#fff1f2">
+                                <material:MaterialIcon Kind="AlertCircle" Foreground="#ef4444" Width="18" Height="18"/>
+                            </Border>
+                            <TextBlock Text="Kritik" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding CriticalCount}" FontSize="32" FontWeight="Black"
+                                   Foreground="#ef4444"/>
+                        <TextBlock Text="status ≠ 0" FontSize="11"
+                                   Foreground="{StaticResource SecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Aktif -->
+                <Border Grid.Column="3" Classes="StatCard" Background="{StaticResource SurfaceBrush}">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="36" Height="36" CornerRadius="10" Background="#fefce8">
+                                <material:MaterialIcon Kind="LightningBolt" Foreground="#f59e0b" Width="18" Height="18"/>
+                            </Border>
+                            <TextBlock Text="Aktif" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ActiveCount}" FontSize="32" FontWeight="Black"
+                                   Foreground="#f59e0b"/>
+                        <TextBlock Text="Devam eden" FontSize="11"
+                                   Foreground="{StaticResource SecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Filtre Barı -->
+            <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                    CornerRadius="14" Padding="16,12" Margin="0,0,0,16"
+                    BoxShadow="0 2 12 #08000000">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <!-- Metin Arama -->
+                    <Border Grid.Column="0" Background="{StaticResource BackgroundBrush}"
+                            CornerRadius="8" Padding="10,6" Margin="0,0,12,0">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <material:MaterialIcon Kind="Magnify" Width="16" Height="16"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBox Text="{Binding FilterText}"
+                                     Watermark="Cihaz, şube, açıklama ara..."
+                                     BorderThickness="0" Background="Transparent"
+                                     FontSize="12" MinWidth="200"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Durum Filtresi -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                                VerticalAlignment="Center" Margin="0,0,12,0">
+                        <material:MaterialIcon Kind="FilterVariant" Width="16" Height="16"
+                                               Foreground="{StaticResource SecondaryBrush}"/>
+                        <ComboBox ItemsSource="{Binding StatusOptions}"
+                                  SelectedItem="{Binding SelectedStatus}"
+                                  MinWidth="120" FontSize="12"/>
+                    </StackPanel>
+
+                    <!-- Yenile -->
+                    <Button Grid.Column="2" Command="{Binding RefreshCommand}"
+                            Padding="14,7" CornerRadius="8"
+                            Background="{StaticResource PrimaryBrush}"
+                            Foreground="White" BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <material:MaterialIcon Kind="Refresh" Width="15" Height="15"/>
+                            <TextBlock Text="Yenile" FontSize="12" FontWeight="SemiBold"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Tablo -->
+            <Border Grid.Row="3" Background="{StaticResource SurfaceBrush}"
+                    CornerRadius="20" ClipToBounds="True"
+                    BoxShadow="0 4 20 #0a000000">
+                <DataGrid ItemsSource="{Binding FaultLogs}"
+                          SelectedItem="{Binding SelectedAlarm}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True" GridLinesVisibility="None"
+                          Background="Transparent" RowBackground="Transparent"
+                          HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <!-- Durum -->
+                        <DataGridTemplateColumn Header="Durum" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="models:Alarm">
+                                    <Border CornerRadius="20" Padding="8,4"
+                                            HorizontalAlignment="Left" Margin="0,3">
+                                        <Border.Background>
+                                            <Binding Path="Status"
+                                                     Converter="{StaticResource AlarmStateColorConverter}"/>
+                                        </Border.Background>
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Ellipse Width="5" Height="5" Fill="White" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Status, Converter={StaticResource AlarmStateTextConverter}}"
+                                                       Foreground="White" FontSize="9" FontWeight="Black"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Alarm Adı -->
+                        <DataGridTextColumn Header="Alarm Adı" Binding="{Binding Name}" Width="140"/>
+
+                        <!-- Şube -->
+                        <DataGridTextColumn Header="Şube" Binding="{Binding DisplayBranch}" Width="100"/>
+
+                        <!-- Cihaz -->
+                        <DataGridTextColumn Header="Cihaz" Binding="{Binding DisplayUnit}" Width="160"/>
+
+                        <!-- Açıklama -->
+                        <DataGridTextColumn Header="Açıklama" Binding="{Binding ShortDesc}" Width="*"/>
+
+                        <!-- Tarih -->
+                        <DataGridTextColumn Header="Zaman" Binding="{Binding FormattedTime}" Width="130"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- ===== SAĞ: Alarm Detay Paneli ===== -->
+        <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}"
+                CornerRadius="20" Padding="24"
+                BoxShadow="0 10 40 #12000000">
+            <StackPanel Spacing="0">
+
+                <!-- Başlık -->
+                <StackPanel Margin="0,0,0,20" Spacing="4">
+                    <TextBlock Text="Alarm Detayı" FontSize="18" FontWeight="Black"/>
+                    <TextBlock Text="Listeden bir alarm seçin" FontSize="12"
+                               Foreground="{StaticResource SecondaryBrush}"/>
+                </StackPanel>
+
+                <!-- Alarm Seçilmemişse -->
+                <Border IsVisible="{Binding !HasSelectedAlarm}"
+                        Background="{StaticResource BackgroundBrush}"
+                        CornerRadius="14" Padding="20">
+                    <StackPanel Spacing="12" HorizontalAlignment="Center">
+                        <material:MaterialIcon Kind="ClipboardTextOutline"
+                                               Width="48" Height="48"
+                                               Foreground="{StaticResource SecondaryBrush}"
+                                               HorizontalAlignment="Center"/>
+                        <TextBlock Text="Detay görmek için&#10;bir alarm satırına tıklayın"
+                                   TextAlignment="Center" FontSize="12"
+                                   Foreground="{StaticResource SecondaryBrush}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Alarm Seçilmişse -->
+                <StackPanel IsVisible="{Binding HasSelectedAlarm}" Spacing="0">
+
+                    <!-- Durum Badge -->
+                    <Border CornerRadius="12" Padding="14,10" Margin="0,0,0,20">
+                        <Border.Background>
+                            <Binding Path="SelectedAlarm.Status"
+                                     Converter="{StaticResource AlarmStateColorConverter}"/>
+                        </Border.Background>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <material:MaterialIcon Kind="AlertCircle" Foreground="White"
+                                                   Width="20" Height="20"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding SelectedAlarm.Status, Converter={StaticResource AlarmStateTextConverter}}"
+                                           Foreground="White" FontWeight="Black" FontSize="14"/>
+                                <TextBlock Text="{Binding SelectedAlarm.Name}"
+                                           Foreground="White" FontSize="11" Opacity="0.85"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Detay Satırları -->
+                    <Border Classes="DetailRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Şube" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding SelectedAlarm.DisplayBranch}"
+                                       FontWeight="Bold" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="DetailRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Cihaz" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding SelectedAlarm.DisplayUnit}"
+                                       FontWeight="Bold" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="DetailRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Veri Noktası" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding SelectedAlarm.DataPointName}"
+                                       FontWeight="Bold" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="DetailRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Zaman" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding SelectedAlarm.FormattedTime}"
+                                       FontWeight="Bold" FontSize="12"/>
+                        </Grid>
+                    </Border>
+                    <Border Classes="DetailRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Aktif" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+                            <Border Grid.Column="1" CornerRadius="6" Padding="8,3">
+                                <Border.Background>
+                                    <Binding Path="SelectedAlarm.IsActive"
+                                             Converter="{x:Static ObjectConverters.IsNotNull}"/>
+                                </Border.Background>
+                                <TextBlock Text="{Binding SelectedAlarm.IsActive, StringFormat='{}{0}'}"
+                                           FontSize="11" FontWeight="Bold"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Tam Açıklama -->
+                    <StackPanel Margin="0,16,0,0" Spacing="8">
+                        <TextBlock Text="Açıklama" FontWeight="Bold" FontSize="12"
+                                   Foreground="{StaticResource SecondaryBrush}"/>
+                        <Border Background="{StaticResource BackgroundBrush}"
+                                CornerRadius="10" Padding="14">
+                            <TextBlock Text="{Binding SelectedAlarm.Description}"
+                                       FontSize="11" TextWrapping="Wrap"
+                                       LineHeight="18"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

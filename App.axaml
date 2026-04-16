@@ -1,0 +1,28 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="skytech_front.App"
+             xmlns:local="using:skytech_front"
+             xmlns:conv="using:skytech_front.Converters"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+  
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://skytech_front/Styles/AppResources.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <conv:AlarmStateColorConverter x:Key="AlarmStateColorConverter"/>
+            <conv:AlarmStateTextConverter x:Key="AlarmStateTextConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+        <materialIcons:MaterialIconStyles />
+    </Application.Styles>
+</Application>

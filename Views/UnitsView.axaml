@@ -1,0 +1,274 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:skytech_front.ViewModels"
+             xmlns:models="clr-namespace:skytech_front.Models"
+             xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="800"
+             x:Class="skytech_front.Views.UnitsView"
+             x:DataType="vm:UnitsViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.InfoRow">
+            <Setter Property="Padding" Value="0,10"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OutlineBrush}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+        <Style Selector="Border.ModeCard">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="14,10"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*" Margin="30">
+        <!-- ===== BAŞLIK ===== -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20" Spacing="4">
+            <TextBlock Text="CİHAZLAR" FontSize="12" FontWeight="Bold"
+                       Foreground="{StaticResource SecondaryBrush}" LetterSpacing="2"/>
+            <TextBlock Text="HVAC Cihazları" FontSize="28" FontWeight="Black"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,360">
+
+            <!-- ===== SOL: Liste + Filtreler ===== -->
+            <Grid Grid.Column="0" RowDefinitions="Auto,*" Margin="0,0,20,0">
+
+                <!-- Filtre Barı -->
+                <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                        CornerRadius="16" Padding="18,14" Margin="0,0,0,16"
+                        BoxShadow="0 2 12 #08000000">
+                    <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+
+                        <!-- Şube -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <material:MaterialIcon Kind="MapMarker" Width="16" Height="16"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Text="Şube:" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding FlatBranches}"
+                                      SelectedItem="{Binding SelectedBranch}"
+                                      MinWidth="160" FontSize="13">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{Binding Indent}" Foreground="{StaticResource SecondaryBrush}"/>
+                                            <TextBlock Text="{Binding Text}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Cihaz Tipi -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <material:MaterialIcon Kind="FilterVariant" Width="16" Height="16"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                            <TextBlock Text="Tip:" FontSize="12"
+                                       Foreground="{StaticResource SecondaryBrush}"
+                                       VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding AvailableTypes}"
+                                      SelectedItem="{Binding SelectedType}"
+                                      MinWidth="160" FontSize="13"
+                                      PlaceholderText="Tümü">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TypeName}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Temizle -->
+                        <Button Content="Tümü" Command="{Binding ClearTypeFilterCommand}"
+                                Padding="12,6" CornerRadius="8" FontSize="12"
+                                Background="{StaticResource OutlineBrush}"
+                                Foreground="{StaticResource SecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Cihaz Tablosu -->
+                <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                        CornerRadius="20" Padding="0" BoxShadow="0 4 20 #0a000000"
+                        ClipToBounds="True">
+                    <DataGrid ItemsSource="{Binding FilteredUnits}"
+                              SelectedItem="{Binding SelectedUnit}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True" GridLinesVisibility="None"
+                              Background="Transparent" RowBackground="Transparent"
+                              HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cihaz Adı" Binding="{Binding Name}"
+                                                x:DataType="models:Thing" Width="*"/>
+                            <DataGridTemplateColumn Header="Durum" x:DataType="models:Thing" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#dcfce7" CornerRadius="20"
+                                                Padding="10,4" HorizontalAlignment="Left"
+                                                Margin="0,3">
+                                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                                <Ellipse Width="6" Height="6" Fill="#16a34a"/>
+                                                <TextBlock Text="AKTİF" Foreground="#166534"
+                                                           FontSize="10" FontWeight="Bold"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </Grid>
+
+            <!-- ===== SAĞ: Cihaz Detayı ===== -->
+            <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}"
+                    CornerRadius="20" Padding="28" BoxShadow="0 10 40 #12000000">
+                <ScrollViewer>
+                    <StackPanel Spacing="0">
+
+                        <!-- Başlık -->
+                        <StackPanel Margin="0,0,0,24" Spacing="4">
+                            <TextBlock Text="Cihaz Detayı" FontSize="18" FontWeight="Black"/>
+                            <TextBlock Text="{Binding SelectedUnitTypeName}"
+                                       FontSize="12" Foreground="{StaticResource SecondaryBrush}"/>
+                        </StackPanel>
+
+                        <!-- Bilgi Satırları -->
+                        <Border Classes="InfoRow">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="SNO" FontSize="13"
+                                           Foreground="{StaticResource SecondaryBrush}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedUnitSno}"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Grid>
+                        </Border>
+                        <Border Classes="InfoRow">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Seri No" FontSize="13"
+                                           Foreground="{StaticResource SecondaryBrush}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedUnitRealSerialNo}"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Grid>
+                        </Border>
+                        <Border Classes="InfoRow">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Cihaz Tipi" FontSize="13"
+                                           Foreground="{StaticResource SecondaryBrush}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedUnitTypeName}"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Grid>
+                        </Border>
+                        <Border Padding="0,10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Veri Noktası" FontSize="13"
+                                           Foreground="{StaticResource SecondaryBrush}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedUnitDataPointName}"
+                                           FontWeight="Bold" FontSize="13"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hedef Sıcaklık — sadece değer varsa göster -->
+                        <StackPanel IsVisible="{Binding TargetTemperature, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                    Margin="0,20,0,0" Spacing="10">
+                            <Rectangle Height="1" Fill="{StaticResource OutlineBrush}" Margin="0,0,0,4"/>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Hedef Sıcaklık" FontWeight="Bold" FontSize="13"
+                                               Foreground="{StaticResource SecondaryBrush}"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="#eff6ff" CornerRadius="8" Padding="12,6">
+                                    <TextBlock Text="{Binding TargetTemperature, StringFormat={}{0:F1}°C, TargetNullValue='-'}"
+                                               FontWeight="Black" FontSize="16" Foreground="#3b82f6"/>
+                                </Border>
+                            </Grid>
+                            <Slider Value="{Binding TargetTemperature}"
+                                    Minimum="16" Maximum="30"
+                                    TickFrequency="0.5" IsSnapToTickEnabled="True"/>
+                        </StackPanel>
+
+                        <!-- Çalışma Modu — sadece HasModes=true ise göster -->
+                        <StackPanel IsVisible="{Binding HasModes}"
+                                    Margin="0,24,0,0" Spacing="12">
+                            <Rectangle Height="1" Fill="{StaticResource OutlineBrush}"/>
+                            <TextBlock Text="Çalışma Modu" FontWeight="Bold" FontSize="13"
+                                       Foreground="{StaticResource SecondaryBrush}"/>
+
+                            <!-- Soğutma — aktif -->
+                            <Border Classes="ModeCard" Background="#eff6ff"
+                                    BorderBrush="#bfdbfe" BorderThickness="1.5">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="36" Height="36" CornerRadius="10" Background="#dbeafe">
+                                        <material:MaterialIcon Kind="Snowflake" Foreground="#3b82f6"
+                                                               Width="18" Height="18"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="SOĞUTMA" FontWeight="Black" FontSize="12"
+                                                   Foreground="#1d4ed8"/>
+                                        <TextBlock Text="Aktif mod" FontSize="10"
+                                                   Foreground="#3b82f6"/>
+                                    </StackPanel>
+                                    <material:MaterialIcon Kind="CheckCircle" Foreground="#3b82f6"
+                                                           Width="16" Height="16"
+                                                           HorizontalAlignment="Right"
+                                                           VerticalAlignment="Center"
+                                                           Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Havalandırma — pasif -->
+                            <Border Classes="ModeCard" Background="#f8fafc" Opacity="0.6">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="36" Height="36" CornerRadius="10" Background="#f1f5f9">
+                                        <material:MaterialIcon Kind="WeatherWindy"
+                                                               Foreground="{StaticResource SecondaryBrush}"
+                                                               Width="18" Height="18"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="HAVALANDIRMA" FontWeight="Bold" FontSize="12"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                                        <TextBlock Text="Pasif" FontSize="10"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Isıtma — pasif -->
+                            <Border Classes="ModeCard" Background="#f8fafc" Opacity="0.6">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Border Width="36" Height="36" CornerRadius="10" Background="#fff7ed">
+                                        <material:MaterialIcon Kind="Fire"
+                                                               Foreground="#f59e0b"
+                                                               Width="18" Height="18"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="ISITMA" FontWeight="Bold" FontSize="12"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                                        <TextBlock Text="Pasif" FontSize="10"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Mod yok mesajı -->
+                        <Border IsVisible="{Binding !HasModes}"
+                                Margin="0,24,0,0" Background="#f8fafc"
+                                CornerRadius="12" Padding="16">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <material:MaterialIcon Kind="InformationOutline"
+                                                       Foreground="{StaticResource SecondaryBrush}"
+                                                       Width="18" Height="18"/>
+                                <TextBlock Text="Bu cihaz için çalışma modu bilgisi bulunmamaktadır."
+                                           FontSize="11" Foreground="{StaticResource SecondaryBrush}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

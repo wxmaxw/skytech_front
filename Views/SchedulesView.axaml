@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:skytech_front.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="800"
+             x:Class="skytech_front.Views.SchedulesView"
+             x:DataType="vm:SchedulesViewModel">
+    <Grid Margin="30" RowDefinitions="Auto,*">
+        <StackPanel Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="PLANLAMA &amp; PROGRAMLAMA" FontSize="12" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" LetterSpacing="2"/>
+            <TextBlock Text="Haftalık Program" FontSize="32" FontWeight="Black"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="30" BoxShadow="0 4 20 #0a000000">
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*" RowDefinitions="Auto,*">
+                <!-- Day Headers -->
+                <TextBlock Grid.Column="0" Grid.Row="0" Text="Pazartesi" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                <TextBlock Grid.Column="1" Grid.Row="0" Text="Salı" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                <TextBlock Grid.Column="2" Grid.Row="0" Text="Çarşamba" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                <TextBlock Grid.Column="3" Grid.Row="0" Text="Perşembe" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                <TextBlock Grid.Column="4" Grid.Row="0" Text="Cuma" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                <TextBlock Grid.Column="5" Grid.Row="0" Text="Cumartesi" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                <TextBlock Grid.Column="6" Grid.Row="0" Text="Pazar" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+
+                <!-- Weekly Grid (Placeholder for demo) -->
+                <Grid Grid.Row="1" Grid.ColumnSpan="7" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="Planlama Takvimi Aktif Bağlantı ile Senkronize Edilecek" Opacity="0.5" FontStyle="Italic"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

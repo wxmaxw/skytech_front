@@ -1,0 +1,424 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:vm="clr-namespace:skytech_front.ViewModels"
+             xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="800"
+             x:Class="skytech_front.Views.AnalysisView"
+             x:DataType="vm:AnalysisViewModel">
+
+    <UserControl.Styles>
+        <!-- Özet Kart -->
+        <Style Selector="Border.SummaryCard">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="20,16"/>
+            <Setter Property="BoxShadow" Value="0 4 20 #0a000000"/>
+        </Style>
+        <!-- Grafik Kartı -->
+        <Style Selector="Border.ChartCard">
+            <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="24"/>
+            <Setter Property="BoxShadow" Value="0 4 20 #0a000000"/>
+        </Style>
+        <!-- Sekme butonu -->
+        <Style Selector="RadioButton.TabBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource SecondaryBrush}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="BorderThickness" Value="0,0,0,3"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="RadioButton.TabBtn:checked">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+        </Style>
+        <Style Selector="RadioButton.TabBtn /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <!-- Toggle butonları -->
+        <Style Selector="RadioButton.ToggleBtn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource SecondaryBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OutlineBrush}"/>
+        </Style>
+        <Style Selector="RadioButton.ToggleBtn:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- ===== ÜSTLÜK BAŞLIK ===== -->
+        <StackPanel Grid.Row="0" Margin="30,30,30,0" Spacing="4">
+            <TextBlock Text="ANALİTİK" FontSize="12" FontWeight="Bold"
+                       Foreground="{StaticResource SecondaryBrush}" LetterSpacing="2"/>
+            <TextBlock Text="Performans &amp; Enerji Analizi" FontSize="28" FontWeight="Black"/>
+        </StackPanel>
+
+        <!-- ===== FİLTRE BARI ===== -->
+        <Border Grid.Row="1" Margin="30,16,30,0"
+                Background="{StaticResource SurfaceBrush}"
+                CornerRadius="16" Padding="20,14"
+                BoxShadow="0 2 12 #08000000">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Sol: Şube + Tarih -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <!-- Şube -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <material:MaterialIcon Kind="MapMarker" Width="16" Height="16"
+                                               Foreground="{StaticResource SecondaryBrush}"/>
+                        <TextBlock Text="Şube:" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="{StaticResource SecondaryBrush}"/>
+                        <ComboBox ItemsSource="{Binding FlatBranches}"
+                                  SelectedItem="{Binding SelectedBranch}"
+                                  MinWidth="160" FontSize="13">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <TextBlock Text="{Binding Indent}" Foreground="{StaticResource SecondaryBrush}"/>
+                                        <TextBlock Text="{Binding Text}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Başlangıç Tarihi -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <material:MaterialIcon Kind="CalendarStart" Width="16" Height="16"
+                                               Foreground="{StaticResource SecondaryBrush}"/>
+                        <TextBlock Text="Başlangıç:" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="{StaticResource SecondaryBrush}"/>
+                        <CalendarDatePicker SelectedDate="{Binding StartDate}"
+                                            Width="140" Padding="8,5"
+                                            CornerRadius="8" FontSize="12"
+                                            Watermark="Başlangıç"/>
+                    </StackPanel>
+
+                    <!-- Bitiş Tarihi -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <material:MaterialIcon Kind="CalendarEnd" Width="16" Height="16"
+                                               Foreground="{StaticResource SecondaryBrush}"/>
+                        <TextBlock Text="Bitiş:" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="{StaticResource SecondaryBrush}"/>
+                        <CalendarDatePicker SelectedDate="{Binding EndDate}"
+                                            Width="140" Padding="8,5"
+                                            CornerRadius="8" FontSize="12"
+                                            Watermark="Bitiş"/>
+                    </StackPanel>
+
+                    <!-- Ara Butonu -->
+                    <Button Command="{Binding SearchCommand}"
+                            ToolTip.Tip="Verileri Getir"
+                            Padding="10,6" CornerRadius="10"
+                            Background="{StaticResource PrimaryBrush}"
+                            Foreground="White"
+                            BorderThickness="0">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <material:MaterialIcon Kind="Magnify" Width="16" Height="16"/>
+                            <TextBlock Text="Ara" FontSize="12" FontWeight="SemiBold"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <!-- Sağ: Saatlik / Günlük Toggle -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Text="Çözünürlük:" VerticalAlignment="Center"
+                               FontSize="12" Foreground="{StaticResource SecondaryBrush}"/>
+                    <RadioButton Classes="ToggleBtn" Content="Saatlik"
+                                 IsChecked="{Binding IsHourly}"
+                                 GroupName="Resolution"/>
+                    <RadioButton Classes="ToggleBtn" Content="Günlük"
+                                 GroupName="Resolution"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ===== SEKME ALANI ===== -->
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="30,16,30,30">
+            <!-- Sekme Başlıkları -->
+            <Border Grid.Row="0"
+                    BorderBrush="{StaticResource OutlineBrush}" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal" Spacing="0">
+                    <RadioButton Classes="TabBtn" Content="⚡ Elektrik"
+                                 IsChecked="True" GroupName="AnalysisTabs"
+                                 Name="TabElektrik"/>
+                    <RadioButton Classes="TabBtn" Content="🌡️ İklim &amp; Sensörler"
+                                 GroupName="AnalysisTabs"
+                                 Name="TabIklim"/>
+                    <RadioButton Classes="TabBtn" Content="🔋 Üretim"
+                                 GroupName="AnalysisTabs"
+                                 Name="TabUretim"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Sekme İçerikleri -->
+            <ScrollViewer Grid.Row="1">
+                <StackPanel Spacing="20" Margin="0,20,0,0">
+
+                    <!-- ==== ELEKTRİK SEKMESİ ==== -->
+                    <StackPanel Spacing="20" IsVisible="{Binding #TabElektrik.IsChecked}">
+                        <!-- Özet Kartlar -->
+                        <Grid ColumnDefinitions="*,*,*,*,*">
+                            <!-- Toplam Tüketim -->
+                            <Border Grid.Column="0" Classes="SummaryCard" Margin="0,0,10,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fff1f2">
+                                            <material:MaterialIcon Kind="FlashOutline" Foreground="#ef4444" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Toplam Tüketim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding TotalConsumption}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Peak Demand -->
+                            <Border Grid.Column="1" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fff7ed">
+                                            <material:MaterialIcon Kind="TrendingUp" Foreground="#f59e0b" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Peak Demand" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding PeakDemand}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- T1 -->
+                            <Border Grid.Column="2" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#eff6ff">
+                                            <TextBlock Text="T1" FontSize="11" FontWeight="Black" Foreground="#3b82f6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="T1 Tüketim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding T1Sum}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- T2 -->
+                            <Border Grid.Column="3" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fdf4ff">
+                                            <TextBlock Text="T2" FontSize="11" FontWeight="Black" Foreground="#a855f7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="T2 Tüketim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding T2Sum}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- T3 -->
+                            <Border Grid.Column="4" Classes="SummaryCard" Margin="10,0,0,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fffbeb">
+                                            <TextBlock Text="T3" FontSize="11" FontWeight="Black" Foreground="#f59e0b" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Text="T3 Tüketim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding T3Sum}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Grafikler -->
+                        <Border Classes="ChartCard">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Toplam Tüketim Trendi" FontSize="16" FontWeight="Black"/>
+                                <lvc:CartesianChart Height="260"
+                                    Series="{Binding ConsumptionSeries}"
+                                    XAxes="{Binding XAxes}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*">
+                            <Border Grid.Column="0" Classes="ChartCard" Margin="0,0,10,0">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="T1 / T2 / T3 Kırılımı" FontSize="16" FontWeight="Black"/>
+                                    <lvc:CartesianChart Height="240"
+                                        Series="{Binding TariffSeries}"
+                                        XAxes="{Binding XAxes}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Classes="ChartCard" Margin="10,0,0,0">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="Demand (kW)" FontSize="16" FontWeight="Black"/>
+                                    <lvc:CartesianChart Height="240"
+                                        Series="{Binding DemandSeries}"
+                                        XAxes="{Binding XAxes}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- ==== İKLİM & SENSÖRLER SEKMESİ ==== -->
+                    <StackPanel Spacing="20" IsVisible="{Binding #TabIklim.IsChecked}">
+                        <!-- Özet Kartlar -->
+                        <Grid ColumnDefinitions="*,*,*,*">
+                            <Border Grid.Column="0" Classes="SummaryCard" Margin="0,0,10,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#eff6ff">
+                                            <material:MaterialIcon Kind="Thermostat" Foreground="#3b82f6" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. İç Sıcaklık" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgInnerTemp}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fff1f2">
+                                            <material:MaterialIcon Kind="Target" Foreground="#ef4444" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. Hedef Sıc." FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgTargetTemp}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#f0fdf4">
+                                            <material:MaterialIcon Kind="WeatherFog" Foreground="#16a34a" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. CO₂" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgCo2}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="3" Classes="SummaryCard" Margin="10,0,0,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fdf4ff">
+                                            <material:MaterialIcon Kind="ThermometerHigh" Foreground="#a855f7" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. Dış Sıcaklık" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgOuterTemp}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Grafikler -->
+                        <Border Classes="ChartCard">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="İç Sıcaklık vs Hedef Sıcaklık" FontSize="16" FontWeight="Black"/>
+                                <lvc:CartesianChart Height="260"
+                                    Series="{Binding TemperatureSeries}"
+                                    XAxes="{Binding XAxesClimate}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="ChartCard">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="CO₂ Konsantrasyonu (ppm)" FontSize="16" FontWeight="Black"/>
+                                <lvc:CartesianChart Height="220"
+                                    Series="{Binding Co2Series}"
+                                    XAxes="{Binding XAxesClimate}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ==== ÜRETİM SEKMESİ ==== -->
+                    <StackPanel Spacing="20" IsVisible="{Binding #TabUretim.IsChecked}">
+                        <!-- Özet Kartlar -->
+                        <Grid ColumnDefinitions="*,*,*,*">
+                            <Border Grid.Column="0" Classes="SummaryCard" Margin="0,0,10,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#f0fdf4">
+                                            <material:MaterialIcon Kind="Leaf" Foreground="#16a34a" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Toplam Üretim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding TotalProduction}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#ecfdf5">
+                                            <material:MaterialIcon Kind="ArrowUpBold" Foreground="#10b981" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Max. Üretim" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding MaxDailyProduction}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Classes="SummaryCard" Margin="5,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fdf4ff">
+                                            <material:MaterialIcon Kind="SineWave" Foreground="#a855f7" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. İndüktif" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgInductive}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="3" Classes="SummaryCard" Margin="10,0,0,0">
+                                <StackPanel Spacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="32" Height="32" CornerRadius="8" Background="#fffbeb">
+                                            <material:MaterialIcon Kind="ChartBellCurve" Foreground="#f59e0b" Width="16" Height="16"/>
+                                        </Border>
+                                        <TextBlock Text="Ort. Kapasitif" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource SecondaryBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding AvgCapacitive}" FontSize="22" FontWeight="Black"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Grafikler -->
+                        <Border Classes="ChartCard">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Delta Üretim Trendi (kWh)" FontSize="16" FontWeight="Black"/>
+                                <lvc:CartesianChart Height="260"
+                                    Series="{Binding ProductionSeries}"
+                                    XAxes="{Binding XAxesProduction}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="ChartCard">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Reaktif Güç: İndüktif vs Kapasitif (kVAr)" FontSize="16" FontWeight="Black"/>
+                                <lvc:CartesianChart Height="240"
+                                    Series="{Binding ReactiveSeries}"
+                                    XAxes="{Binding XAxesProduction}"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

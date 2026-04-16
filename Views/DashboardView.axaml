@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:skytech_front.ViewModels"
+             xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="800"
+             x:Class="skytech_front.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+             
+    
+    <ScrollViewer>
+        <StackPanel Margin="30" Spacing="30">
+            <!-- Header -->
+            <StackPanel>
+                <TextBlock Text="SİSTEM ÖZETİ" FontSize="12" FontWeight="Bold" 
+                           Foreground="{StaticResource SecondaryBrush}" LetterSpacing="2"/>
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Text="Genel Durum" FontSize="32" FontWeight="Black"/>
+                    <StackPanel Grid.Column="1" Spacing="8" HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <material:MaterialIcon Kind="MapMarker" Width="16" Height="16"
+                                                   Foreground="{StaticResource SecondaryBrush}"/>
+                            <ComboBox ItemsSource="{Binding FlatBranches}"
+                                      SelectedItem="{Binding SelectedBranch}"
+                                      MinWidth="180">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{Binding Indent}" Foreground="{StaticResource SecondaryBrush}"/>
+                                            <TextBlock Text="{Binding Text}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <CalendarDatePicker SelectedDate="{Binding SelectedDate}" 
+                                            HorizontalAlignment="Right"
+                                            Width="180"
+                                            Padding="10,5"
+                                            CornerRadius="8"
+                                            BorderBrush="{StaticResource OutlineBrush}"
+                                            Watermark="Tarih Seçiniz"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <!-- Top Cards -->
+            <Grid ColumnDefinitions="*,*,*,*">
+                <!-- İç Sıcaklık -->
+                <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="25" Margin="0,0,10,0" BoxShadow="0 4 20 #0a000000">
+                    <StackPanel Spacing="15">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#eff6ff">
+                                <material:MaterialIcon Kind="Thermostat" Foreground="#3b82f6" Width="20" Height="20"/>
+                            </Border>
+                            <TextBlock Text="İç Sıcaklık" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="{Binding InnerTemperature, StringFormat='{}{0:F1}', TargetNullValue='-'}" FontSize="36" FontWeight="Black"/>
+                            <TextBlock Text="°C" FontSize="18" FontWeight="Bold" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Dış Sıcaklık -->
+                <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="25" Margin="10,0,10,0" BoxShadow="0 4 20 #0a000000">
+                    <StackPanel Spacing="15">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#fdf4ff">
+                                <material:MaterialIcon Kind="ThermometerHigh" Foreground="#a855f7" Width="20" Height="20"/>
+                            </Border>
+                            <TextBlock Text="Dış Sıcaklık" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="{Binding CurrentTemperature, StringFormat='{}{0:F1}', TargetNullValue='-'}" FontSize="36" FontWeight="Black"/>
+                            <TextBlock Text="°C" FontSize="18" FontWeight="Bold" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Hedef Sıcaklık -->
+                <Border Grid.Column="2" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="25" Margin="10,0,10,0" BoxShadow="0 4 20 #0a000000">
+                    <StackPanel Spacing="15">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#fff1f2">
+                                <material:MaterialIcon Kind="Target" Foreground="#f43f5e" Width="20" Height="20"/>
+                            </Border>
+                            <TextBlock Text="Hedef Sıcaklık" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="{Binding TargetTemperature, StringFormat='{}{0:F1}', TargetNullValue='-'}" FontSize="36" FontWeight="Black"/>
+                            <TextBlock Text="°C" FontSize="18" FontWeight="Bold" VerticalAlignment="Top" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Hava Kalitesi -->
+                <Border Grid.Column="3" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="25" Margin="10,0,0,0" BoxShadow="0 4 20 #0a000000">
+                    <StackPanel Spacing="15">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Border Width="40" Height="40" CornerRadius="12" Background="#fff7ed">
+                                <material:MaterialIcon Kind="WeatherWindy" Foreground="#f59e0b" Width="20" Height="20"/>
+                            </Border>
+                            <TextBlock Text="Hava Kalitesi (AQI)" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="{Binding Aqi, TargetNullValue='-'}" FontSize="36" FontWeight="Black"/>
+                            <TextBlock Text="AQI" FontSize="14" FontWeight="Bold" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Bottom Section: Energy & Zones -->
+            <Grid ColumnDefinitions="2*,*">
+                <!-- Energy Chart Card -->
+                <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="20" Padding="30" Margin="0,0,20,0" BoxShadow="0 4 20 #0a000000">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="Toplam Elektrik Tüketimi (Seçilen tarihten 7 gün öncesi, kWh)" FontSize="18" FontWeight="Black"/>
+                        <lvc:CartesianChart
+    Height="300"
+    Series="{Binding ConsumptionSeries}"
+    XAxes="{Binding XAxes}"
+    YAxes="{Binding YAxes}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Efficiency / Eco Card -->
+                <Border Grid.Column="1" Background="{StaticResource PrimaryBrush}" CornerRadius="20" Padding="30" BoxShadow="0 10 30 #333b82f6">
+                    <StackPanel Spacing="20">
+                        <material:MaterialIcon Kind="Leaf" Width="40" Height="40" Foreground="White"/>
+                        <StackPanel>
+                            <TextBlock Text="Verimlilik Endeksi" FontSize="12" FontWeight="Bold" Foreground="#bfdbfe" LetterSpacing="1"/>
+                            <TextBlock Text="{Binding Efficiency}" FontSize="48" FontWeight="Black" Foreground="White"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding EfficiencyStatus}" FontSize="11" Foreground="#dbeafe" TextWrapping="Wrap"/>
+                        <ProgressBar Value="{Binding EfficiencyValue}" Height="8" Background="#44ffffff" Foreground="White" CornerRadius="4" Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
